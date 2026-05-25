@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Project 3 — User Management | DecodeLabs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<header>
+  <span class="badge">PROJECT 3</span>
+  <h1>User Management System</h1>
+  <span>Flask + SQLite | DecodeLabs 2026</span>
+</header>
+
+<div class="container">
+
+  <div>
+    <div class="card">
+      <div class="card-title">User Form</div>
+
+      <input type="hidden" id="userId" />
+
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="e.g. Alice Johnson" />
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="email" placeholder="alice@email.com" />
+      </div>
+      <div class="form-group">
+        <label>Age (min 18)</label>
+        <input type="number" id="age" placeholder="25" min="18" />
+      </div>
+      <div class="form-group">
+        <label>Role</label>
+        <select id="role">
+          <option value="user">user</option>
+          <option value="admin">admin</option>
+          <option value="mod">mod</option>
+        </select>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn-create" onclick="submitCreate()">＋ CREATE</button>
+        <button class="btn-update" onclick="submitUpdate()">↑ UPDATE</button>
+        <button class="btn-clear"  onclick="clearForm()">✕</button>
+      </div>
+    </div>
+
+    <!-- SQL Query Log -->
+    <div class="card" style="margin-top:20px;">
+      <div class="card-title">Last SQL Query</div>
+      <div class="log" id="sqlLog">
+        <span class="kw">SELECT</span> * <span class="kw">FROM</span>
+        <span class="tbl">users</span>
+        <span class="kw">ORDER BY</span> created_at
+        <span class="kw">DESC</span>;
+      </div>
+    </div>
+  </div>
+
+  <div class="right-col">
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-val" id="statTotal">0</div>
+        <div class="stat-label">TOTAL USERS</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val" id="statAdmins">0</div>
+        <div class="stat-label">ADMINS</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val" id="statAvgAge">—</div>
+        <div class="stat-label">AVG AGE</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Users Table</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Name</th><th>Email</th>
+              <th>Age</th><th>Role</th><th>Created</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="userTable">
+            <tr><td colspan="7" class="empty">No users yet — create one!</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div id="toast"></div>
+
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>
